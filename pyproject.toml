@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mathmusic"
+version = "0.0.1"
+description = "Songs made with code and maths, saved as MIDI files. Canciones hechas con código y matemáticas, guardadas en MIDI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CroketWorld" }]
+dependencies = ["mido>=1.3.3,<2"]
+
+[project.urls]
+Homepage = "https://github.com/croketworld/MathMusic"
+
+[project.scripts]
+mathmusic = "mathmusic.cli:main"
+
+[tool.setuptools]
+packages = ["mathmusic", "mathmusic.songs"]
