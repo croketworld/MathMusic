@@ -39,8 +39,22 @@ def _between(low, high):
     return parse
 
 
+_ARGPARSE = {
+    "usage: ": "uso: ",
+    "positional arguments": "canciones",
+    "options": "opciones",
+    "argument %(argument_name)s: %(message)s": "opción %(argument_name)s: %(message)s",
+    "expected one argument": "falta su valor",
+    "ignored explicit argument %r": "no admite el valor %r",
+    "invalid choice: %(value)r (choose from %(choices)s)": "%(value)r no vale; elige entre %(choices)s",
+    "unrecognized arguments: %s": "opciones desconocidas: %s",
+}
+
+# argparse only has its own messages in English and takes them from this function.
+argparse._ = lambda text: tr(_ARGPARSE.get(text, text), text)
+
+
 class _Parser(argparse.ArgumentParser):
-    """argparse only has its own messages in English."""
 
     def error(self, message):
         self.print_usage(sys.stderr)

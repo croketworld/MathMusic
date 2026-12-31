@@ -116,6 +116,15 @@ class ConsoleTests(unittest.TestCase):
         self.assertIn("Crea canciones", run("--help", "--lang", "es")[1])
         self.assertIn("Creates songs", run("--help", "--lang=en")[1])
         self.assertIn("no hay ninguna canción", run("none", "--lang", "es")[2])
+        self.assertNotIn("arguments", run("--help", "--lang", "es")[1])
+        for arguments, spanish, english in (
+            (["--seed"], "falta su valor", "expected one argument"),
+            (["--nothing"], "opciones desconocidas: --nothing", "unrecognized arguments: --nothing"),
+            (["--silent=1"], "no admite el valor '1'", "ignored explicit argument '1'"),
+        ):
+            with self.subTest(arguments):
+                self.assertIn(spanish, run("--lang", "es", *arguments)[2])
+                self.assertIn(english, run("--lang", "en", *arguments)[2])
 
     def test_menu(self):
         code, output, _ = run("--menu", "--lang", "es", keys=["9", "3", str(self.folder), "5", "6", "0"])
